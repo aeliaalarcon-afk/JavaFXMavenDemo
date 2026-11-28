@@ -45,14 +45,14 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.duoc.javafxmavendemo.HelloApplication</mainClass>
+                    <mainClass>cl.duoc.javafxmavendemo/cl.duoc.javafxmavendemo.HelloApplication</mainClass>
                 </configuration>
                 <executions>
                     <!-- Ejecucion opcional de la vista FXML: mvn clean javafx:run@fxml -->
                     <execution>
                         <id>fxml</id>
                         <configuration>
-                            <mainClass>cl.duoc.javafxmavendemo.FxmlApplication</mainClass>
+                            <mainClass>cl.duoc.javafxmavendemo/cl.duoc.javafxmavendemo.FxmlApplication</mainClass>
                         </configuration>
                     </execution>
                 </executions>

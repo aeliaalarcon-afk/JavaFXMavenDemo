@@ -33,6 +33,7 @@ Alumno: Alejandro Elia
 JavaFXMavenDemo/
 ├── pom.xml
 └── src/main/
+    ├── java/module-info.java       ← módulo: requires javafx.controls / javafx.fxml
     ├── java/cl/duoc/javafxmavendemo/
     │   ├── HelloApplication.java   ← escena principal + ciclo de vida
     │   ├── FxmlApplication.java    ← versión con FXML (opcional)
@@ -59,7 +60,23 @@ mvn clean javafx:run          # escena principal (pasos 5 y 7)
 mvn clean javafx:run@fxml     # versión con FXML (paso 8)
 ```
 
-## 5. Código principal utilizado
+## 5. Captura / evidencia del resultado
+
+Ejecutado desde IntelliJ IDEA 2026.3 con JDK 21 (botón **Run** sobre `HelloApplication`).
+
+**Ventana al iniciar** (Stage con la Scene: Label + Button dentro de un VBox):
+
+![Ventana inicial](evidencias/01_ventana_inicial.jpg)
+
+**Después de hacer clic en el botón** (el evento cambia el texto del Label):
+
+![Click en el botón](evidencias/02_click_boton.jpg)
+
+**Consola al cerrar la ventana** (ciclo de vida completo: constructor → `init()` → `start()` → `stop()`, *exit code 0*):
+
+![Ciclo de vida en consola](evidencias/03_ciclo_de_vida_consola.jpg)
+
+## 6. Código principal utilizado
 
 ```java
 @Override
@@ -89,7 +106,7 @@ start(): se crea y muestra la interfaz
 stop(): liberación de recursos antes del cierre
 ```
 
-## 6. Explicación de los conceptos aplicados
+## 7. Explicación de los conceptos aplicados
 
 **Maven.** Es la herramienta que administra el proyecto. En `pom.xml` se declaran la versión del JDK, las dependencias de JavaFX (que Maven descarga solo) y el `javafx-maven-plugin`, que permite ejecutar la app con `mvn javafx:run`. Así el proyecto funciona igual en cualquier equipo sin agregar librerías a mano.
 
@@ -110,10 +127,11 @@ stop(): liberación de recursos antes del cierre
 
 **FXML (opcional).** El archivo `hello-view.fxml` describe la escena; el controlador `HelloController` define el comportamiento. El `fx:controller` del FXML apunta a la clase controladora y el `fx:id="welcomeText"` coincide con el atributo `@FXML private Label welcomeText`. El archivo puede abrirse en IntelliJ con la pestaña **Scene Builder**.
 
-## 7. Observaciones o dificultades
+## 8. Observaciones o dificultades
 
 - La versión de JavaFX (21.0.2) debe ser compatible con el JDK (21); si se usa JDK 17 se puede bajar `javafx.version` a 17.x.
-- El proyecto no usa `module-info.java`, por eso `mainClass` en el `pom.xml` va sin nombre de módulo (`cl.duoc.javafxmavendemo.HelloApplication`), tal como recomienda la guía.
+- **Error encontrado:** al ejecutar por primera vez desde IntelliJ apareció *"faltan los componentes de JavaFX runtime y son necesarios para ejecutar esta aplicación"*. (captura: `evidencias/00_error_sin_module_info.jpg`). Ocurre cuando la clase principal extiende `Application` y el proyecto no es modular. **Solución:** agregar `src/main/java/module-info.java` (que declara `requires javafx.controls` y `javafx.fxml`) y, como ahora se usan módulos, poner el `mainClass` del `pom.xml` con el nombre del módulo: `cl.duoc.javafxmavendemo/cl.duoc.javafxmavendemo.HelloApplication`.
+- `module-info.java` incluye `opens cl.duoc.javafxmavendemo to javafx.fxml` para que el FXML pueda acceder al controlador.
 - El FXML se ubica en `src/main/resources` dentro del mismo paquete que la clase, para que `getResource("hello-view.fxml")` lo encuentre.
 - Si Maven no descarga las dependencias, actualizar el proyecto desde la ventana Maven de IntelliJ (Reload All Maven Projects).
 
